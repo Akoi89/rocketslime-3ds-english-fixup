@@ -1,215 +1,114 @@
-# Rocket Slime 3DS: English RC1 with the unofficial fix-up
+# Slime MoriMori Dragon Quest 3 (Rocket Slime 3DS), fixed English build
 
-This is [Team Rocket Slime's English translation](https://github.com/teamrocketslime/RS3DS-Releases)
-of Slime MoriMori Dragon Quest 3 (version 1.0 RC1) with an unofficial set of fixes
-on top, as a single xdelta patch for the Japanese game file. It isn't from Team
-Rocket Slime, and the translation is theirs. The title screen still says v1.0 RC1,
-that's expected.
+Team Rocket Slime's English fan translation of the third Rocket Slime game (3DS, Japan only), with an unofficial set of fixes on top. You get one patch for your own copy of the Japanese game. The translation is [Team Rocket Slime's v1.0 RC1](https://github.com/teamrocketslime/RS3DS-Releases); this build isn't from them and only fixes what was broken in it.
 
-With the main patch, everything is inside the patched game file. You don't need RC1's
-patcher, files on the SD card, or Luma game patching.
+### [⬇ Download fix-up 16](https://github.com/Akoi89/rocketslime-3ds-english-fixup/releases/latest)
 
-Download it from the [Releases](../../releases) page. There are three files:
+Take the file ending in `-RHDN.zip`. The [steps](#how-to-apply) are below.
 
-- `-RHDN.zip` is the easiest one on Windows. It has the patch, xdelta3.exe, a
-  drag-and-drop `apply_patch.bat` and a plain-text readme.
-- The bare `.xdelta` is the same patch on its own.
-- `-SD-Update.zip` is for [playing from a cartridge](#playing-from-a-cartridge-cartridge--sd-update-requires-rc1),
-  and it does need RC1.
+<p>
+<img src="images/title.png" width="400" alt="The English title screen: Dragon Quest Heroes Rocket Slime 3, Pirate and Platywag, over a slime ship at sea">
+<img src="images/dialogue.png" width="400" alt="Hooly explaining the Elasto Blast to the hero on the deck of a ship, in English">
+<img src="images/battle.png" width="400" alt="A naval battle: two slime ships at sea, one of them hit by a cannonball">
+<img src="images/manor.png" width="400" alt="The Funadel Manor name card, in English, shown on entering the area">
+</p>
 
-## What the fix-up changes
+## <a name="what-the-fix-up-changes"></a>What's fixed
 
-- **Slow start.** RC1, and every fix-up up to 14, looks for a replacement on the SD
-  card before each file the game opens, about 540 failed lookups before the title screen. On
-  my original 3DS a test build that still did that took 1 minute 50 to start, and the
-  same build without it started fast (I didn't time it). I didn't time the older
-  releases. Fix-up 16's patched `.cci` no longer does it.
-- **The `romfs` folder crash.** Up to fix-up 14, a `romfs` folder for this game under
-  `sd:/luma/titles` could make Luma write over part of the patch's code and probably
-  crash the start. I've only seen that in a simulation. The code has moved, and fix-up
-  16 starts on my 3DS with an empty `romfs` folder there.
-- Dialogue and menus corrected against the Japanese script, including
-  mistranslations, dropped facts, missing control codes and page breaks,
-  clipped or inconsistent character names, and lines that ran wider than
-  their text box and got split mid-word.
-- Character voices and the naval-battle shouts checked line by line against
-  the Japanese, and twelve of the recruitable monsters given their own speech quirk
-  in ordinary dialogue to match the one they already had in battle.
-- Map name tags, pop-up messages and goal lines that broke in the wrong place now
-  fit, requests for more than one thing have plurals, and place signs and title
-  cards use the same names as the text.
-- Smaller fixes throughout: the name keyboard, the two game-over hints, rank names,
-  the treasure password prize messages, the customise screen's slot labels, and a
-  number of misspellings.
-- The HOME Menu banner and the software's name now show in English instead
-  of Japanese.
+- **The slow start.** RC1 and the older fix-ups look on the SD card before every file the game opens. On my original 3DS, a test build that still did that took 1 minute 50 to start. The patched game no longer does it, and starts fast.
+- **A crash with a `romfs` folder.** If another mod had left a `romfs` folder for this game on the SD card (`sd:/luma/titles/000400000005C300/romfs`), older versions would probably crash as they started. I've only seen that in a simulation, but I moved the code it affected.
+- **Text that said the wrong thing.** I compared the script with the Japanese, with [LLM help](#how-it-works), and fixed wrong instructions, wrong places and missing facts.
+- **Text that didn't fit its box.** Dialogue, map tags, pop-ups and goal lines are measured to fit now, so they shouldn't split in the middle of a word any more.
+- **Characters who didn't sound like themselves.** The main cast's lines and the naval battle shouts were checked against the Japanese one by one, and twelve of the monsters you can recruit now talk the same way in conversation as they do in battle.
+- **Names that didn't match.** Place signs and title cards use the same names as the text.
+- **Japanese that was left over,** including the HOME Menu banner and the software's name.
+- **The name keyboard and menus.** The keyboard opens on the English letters and has its missing Z back, and clipped menu words are written out.
 
-## If something looks wrong
-
-Tell me. [The playtesting thread](../../issues/1) is the place, and the screen it happened on
-is enough to go on. Don't check first to see whether I already know about it. A
-duplicate costs me nothing, and something you talked yourself out of reporting costs
-me a bug.
-
-Two things are already known, so they're not a surprise:
-
-- **The title screen still says v1.0 RC1.** This is a fix-up layered on Team Rocket
-  Slime's release, not a new version of it, so their version number stays.
-- **Most of the game hasn't been checked on screen.** A player on Reddit finished it on
-  a real console with an earlier version and saw two issues, but I don't have the
-  details. Nobody has reported a full run on fix-up 16 yet. The most detailed report is
-  rjl77's, into the second island and part of a naval battle with fix-up 10. Many menus, the customise screen,
-  the player card, the maps and a naval battle have since been opened on an emulator
-  with a test-only patch, which isn't the same as playing to them. If you get further,
-  I'd like to hear how it went either way. [TESTING.md](TESTING.md) is the full
-  account of what has and hasn't been checked.
-
-[RELEASE_NOTES.md](RELEASE_NOTES.md) has the full list of fixes and a short entry for every fix-up, newest first.
+The [release notes](RELEASE_NOTES.md) have the full list and what each fix-up changed.
 
 ## What you need
 
-A decrypted `.cci` of the Japanese game (CTR-P-AMRJ), the kind Batch CIA 3DS
-Decryptor makes. It should be 393,957,376 bytes. The patch doesn't contain the game.
+- A modded 3DS with GodMode9. You have it if you followed the usual modding guide. You can play the result on the 3DS or in the Azahar emulator.
+- The Japanese game (CTR-P-AMRJ), dumped from your 3DS as an **encrypted** CIA. A [cartridge](INSTALL.md#dumping-from-a-cartridge) works too.
+- A Windows PC, because the decryptor is a Windows tool. The patch itself also works on Linux once you have the decrypted file, see [Patching by hand](INSTALL.md#patching-by-hand).
+- [Batch CIA 3DS Decryptor](https://gbatemp.net/download/batch-cia-3ds-decryptor.35098/download?version=35152) (download it from GBAtemp).
 
-> **Dump the title as an encrypted CIA and decrypt it on the PC.** In GodMode9, dump
-> the title to CIA with no decrypt and no trim option, copy that to your computer, and
-> run Batch CIA 3DS Decryptor on it there. GodMode9's own decrypt hands you a file of
-> the **right size** that isn't the same bytes, and the patch will refuse it. That has
-> caught a few people on my other patches, so a size of 393,957,376 matching is not
-> proof your file is the right one.
+Everything is inside the patched game file. You don't need RC1's own patcher, any files on the SD card, or Luma's game patching.
 
-**Dumping from a cartridge?** There's no installed title to dump, so use GodMode9's
-"Build CIA" on the cartridge, copy that CIA to your PC and run Batch CIA 3DS
-Decryptor on it. The 393,957,376 byte `.cci` it gives you is the one to patch. Skip
-the raw `.3ds` cartridge image: decrypted, it comes out bigger, because a cartridge
-also carries a system update section, and the patch won't take it. A tester patched
-a real cartridge dump this way with fix-up 10 and got the right file.
+> [!IMPORTANT]
+> **Dump the game as an encrypted CIA and decrypt it on the PC, not in GodMode9.** GodMode9's own decrypt gives you a file of the right size with different bytes in it, and the patch will refuse it.
 
-## How to apply
+## <a name="how-to-apply"></a>Install
 
-On Windows, unpack the `-RHDN.zip` and drag your decrypted `.cci` onto
-`apply_patch.bat`.
+Already have an older fix-up or RC1? Read [Updating](#updating-from-an-older-version) first.
 
-Updating from an earlier fix-up? Patch a clean decrypted copy of the Japanese game
-again, not the file you patched last time.
+1. In GodMode9, build a CIA of the game and copy it to your PC. **Don't decrypt or trim it there.** Which buttons to press: [installed game](INSTALL.md#getting-the-right-dump) or [cartridge](INSTALL.md#dumping-from-a-cartridge).
+2. Extract Batch CIA 3DS Decryptor to a new folder, put the CIA in it and run `Batch CIA 3DS Decryptor.bat`. It makes a file ending in `-decrypted.cci`.
+3. Check its size (right click, Properties, the Size line). It must be 393,957,376 bytes. If it isn't, stop and see [Why the patch gets refused](INSTALL.md#why-the-patch-gets-refused).
+4. Download `Rocket-Slime-3DS-EN-RC1-fixup16-RHDN.zip`, listed under Assets on the [latest release](https://github.com/Akoi89/rocketslime-3ds-english-fixup/releases/latest), and extract it to another new folder.
+5. Drag the decrypted `.cci` onto `apply_patch.bat`. It makes `Rocket-Slime-3DS-EN.cci`, checks it, and says "Done, and the hash matches" when it worked.
+6. If the Japanese game is installed on your 3DS, back up your save with Checkpoint or JKSM, because the patched game replaces it.
+7. Copy `Rocket-Slime-3DS-EN.cci` to your SD card and install it with GodMode9. FBI can't install a `.cci`. [Which buttons to press](INSTALL.md#installing-the-patched-game). In Azahar, just open the `.cci`.
+8. Start the game. The title screen should be in English, and so should the banner on the HOME Menu. The title screen still says v1.0 RC1, and that's expected.
 
-Or use any xdelta patcher (xdelta UI, Delta Patcher, or xdelta3 itself) with your
-decrypted `.cci` as the source and `Rocket-Slime-3DS-EN-RC1-fixup16.xdelta` as the
-patch. With xdelta3 from a command line:
+## <a name="if-you-had-rc1-installed-before"></a>Updating from an older version
 
-    xdelta3 -d -B 1073741824 -s "your-decrypted.cci" Rocket-Slime-3DS-EN-RC1-fixup16.xdelta Rocket-Slime-3DS-EN.cci
+- **From an older fix-up:** back up your save with Checkpoint or JKSM, patch a clean decrypted copy of the Japanese game again (not the file you patched last time), and install the new one over the old one. Don't delete the game first, since that can take your save with it.
+- **From RC1, or one of my older SD updates, to the patched game:** back up your save and follow the Install steps above. RC1 also left files on your SD card that get in the way, so delete or rename the folder `sd:/fti/rocket_slime_3ds/` and the file `sd:/luma/titles/000400000005C300/code.ips` before you play. [Why, and what about emulators](INSTALL.md#if-you-had-rc1-installed-before)
+- **Keeping the SD card files instead?** If you play the untouched Japanese game, from the cartridge or installed, with RC1's files on the SD card, don't delete them. Run the new [SD update](INSTALL.md#playing-from-a-cartridge-the-sd-update), which needs them.
 
-If the patcher says the source doesn't match, your file isn't the decrypted
-Japanese game, or it was made a different way. The exact wording you'll see from
-xdelta3 is `target window checksum mismatch`, and it almost always means the dump,
-not the patch. Read the box above about GodMode9's own decrypt before anything else.
+## Other ways to install and play
 
-The patched file is 395,366,400 bytes and should have this SHA-256:
+- <a name="playing-from-a-cartridge-cartridge--sd-update-requires-rc1"></a>**The SD update, for playing from the cartridge without dumping it:** `Rocket-Slime-3DS-EN-RC1-fixup16-SD-Update.zip` updates an RC1 install on your SD card to this fix-up. It needs RC1 first, the banner stays Japanese, and it will probably still start slowly. Nobody has tried it on a console yet. [Steps are here](INSTALL.md#playing-from-a-cartridge-the-sd-update).
+- **With your own patcher:** the bare `.xdelta` is the same patch. [Patching by hand](INSTALL.md#patching-by-hand) has the command.
 
-    bc37a8ba625312ced9feff7500ce6f48ac73d681150e1e52f357c10c91a567e7
+## If something goes wrong
 
-In Windows PowerShell: `Get-FileHash Rocket-Slime-3DS-EN.cci`
+- **"target window checksum mismatch", or the patch is refused:** it's almost always the dump, not the patch. Go back to how you dumped, then see [Why the patch gets refused](INSTALL.md#why-the-patch-gets-refused).
+- **It still takes a minute or two to start:** look for an old `code.ips` from RC1 or one of my older SD updates. [Which files to delete](INSTALL.md#if-you-had-rc1-installed-before). If you use the SD update, it will probably start slowly anyway.
+- **It crashes as it starts:** the same old `code.ips` is the first thing to check, above all if there's a `romfs` folder next to it.
 
-On a console you have a choice: install the `.cci` directly with GodMode9, or
-convert it to a CIA and install that.
+## Known problems
 
-## Playing from a cartridge: Cartridge / SD Update (Requires RC1)
+- **The title screen still says v1.0 RC1.** This is a set of fixes on Team Rocket Slime's release, so their version number stays.
+- **One freeze on the HOME button.** The game froze once for a tester who pressed HOME from the pause menu, on fix-up 10. I haven't been able to tie it to the patch. If it happens to you, tell me which menu you were on.
+- **Some lines may still read wrong.** Nobody fluent in Japanese has checked the fix-up's rewordings by hand.
 
-If you own the cartridge and don't want to dump it, use the third download:
-`Rocket-Slime-3DS-EN-RC1-fixup16-SD-Update.zip`. It's a GodMode9 script that updates
-Team Rocket Slime's RC1 install on your SD card to this fix-up, the same files RC1
-uses, so the game keeps running straight from the cartridge (or an installed copy).
+## <a name="tested-on"></a><a name="if-something-looks-wrong"></a>Testing and reports
 
-You need Luma3DS and GodMode9, and RC1's own patcher has to have been run first
-(`RS3DS-v1.0RC1.zip` from [their releases](https://github.com/teamrocketslime/RS3DS-Releases/releases)).
-Then copy the zip's `gm9` folder to your SD card and run the script from GodMode9's
-HOME menu under Scripts. It checks every file before it touches the game's folder,
-keeps RC1's files as a backup (about 100 MB), and running it again is harmless. Keep Luma's game patching turned on. Full steps are in the zip's
-README.txt.
+- **On my original 3DS:** the final fix-up 16 starts fast and plays fine. That was a short run, not a playthrough.
+- **On the Azahar emulator:** it boots, takes a name, loads a save and reaches Slimenia Harbor. On slightly earlier builds I used a test-only patch to jump straight to many of the menus, the maps and a naval battle. I didn't reach them by playing normally, and most of the game hasn't been checked on screen.
+- **From players:** someone on Reddit finished the game on a real console with an earlier version and saw two issues, but I don't know what they were. rjl77 played into the second island with fix-up 10. Nobody has reported a full run on fix-up 16 yet.
 
-This one needs the SD files, so skip the "If you had RC1 installed before" section
-below: that's only for the patched `.cci`.
+[TESTING.md](TESTING.md) has the details, and what nobody has seen yet.
 
-This route still looks on the SD card before each file, because its files live there,
-so it will probably still start slowly. I haven't timed it.
+Found something? Post it in [the playtesting thread](https://github.com/Akoi89/rocketslime-3ds-english-fixup/issues/1). The screen it happened on is enough to go on. Don't worry about whether I already know, I'd much rather read the same report twice than miss one.
 
-This update changes the game's code as well as the script. Its `code.ips` is RC1's
-with three changes: the name keyboard opens on the ABC tab, names the game drops into
-a line (like rank names) can be up to 31 letters instead of 16, and the part that
-loads the English files has moved, because Luma could write over it if you had a
-`romfs` folder for this game. The HOME Menu banner stays Japanese
-this way, because the SD card can't change it.
+## File sizes and hashes
 
-It's been checked here, not on a console: the script was run in a simulation of
-GodMode9. An earlier version of these files was booted in Azahar with the untouched
-Japanese game, but this version's files haven't had that boot test. If you try it on
-a real 3DS, please tell me how it went in the [issues](../../issues) tab.
+Your decrypted Japanese `.cci` must be 393,957,376 bytes. The SHA-256 is a file's fingerprint. Yours for that `.cci` differs from one dump to the next, and a matching size alone doesn't prove the file is right.
 
-## If you had RC1 installed before
+| File | Size (bytes) | SHA-256 |
+|---|---:|---|
+| `Rocket-Slime-3DS-EN.cci` (what the patch makes) | 395,366,400 | bc37a8ba625312ced9feff7500ce6f48ac73d681150e1e52f357c10c91a567e7 |
+| `Rocket-Slime-3DS-EN-RC1-fixup16-RHDN.zip` | 5,341,828 | 3bb5dfe6ad658473fa4f2712fedfb6b401c9773237c7cf846f234d05086d98fe |
+| `Rocket-Slime-3DS-EN-RC1-fixup16.xdelta` | 5,194,439 | adb6b240f3232837eacc4deaddba573e94d4379ef7af0a6f958f5180d4559acd |
+| `Rocket-Slime-3DS-EN-RC1-fixup16-SD-Update.zip` | 203,079 | f575c856950f1272008f0d333d7364746ec97255d95ea15c001da5515a00d6fc |
 
-RC1 puts files on the SD card, and they get in the way of this version. Delete or
-rename these before playing:
+## All the documents
 
-- `sd:/fti/rocket_slime_3ds/` (RC1's files. The patched game doesn't read them any more,
-  but it will again if the old `code.ips` below is still there)
-- `sd:/luma/titles/000400000005C300/code.ips` (Luma would patch the game a second
-  time and it would go back to looking for the SD files. If there's a `romfs` folder
-  next to it too, an old `code.ips` from RC1 or one of my earlier SD updates will
-  probably crash the game as it starts)
-
-If the patched game still starts slowly, look for that old `code.ips` first.
-
-On an emulator, the same goes for its virtual SD card and any mod folder for this
-title.
-
-## Tested on
-
-I ran the final fix-up 16, installed as a CIA, on my own original 3DS on 2026-12-27.
-It starts fast and plays fine. That was a short run, not a playthrough. An earlier
-build of fix-up 16 also started with an empty `romfs` folder for this game on the card. The SD update zip hasn't been
-run on a console.
-
-In the Azahar emulator, fix-up 16's `.cci` booted, took a name, loaded a save and
-reached Slimenia Harbor. Other screens were opened on earlier fix-up 16 builds with a
-test-only patch; [TESTING.md](TESTING.md) says which.
-
-The game froze once for rjl77, on fix-up 10, when they pressed HOME from the pause
-menu. I haven't been able to tie that to the patch, so if it happens to you, please
-tell me which menu you were on.
-
-## How it works
-
-RC1 loads its script from the SD card at boot. This patch builds the script and
-RC1's files into the game itself, changes where RC1's loader reads from, moves that
-loader, and stops the game checking the SD card before each file. The
-details are in [docs/ROM_PATCH.md](docs/ROM_PATCH.md). The English HOME Menu banner is
-made the same way, from your own game file: the build takes the Japanese banner and puts
-RC1's English title-screen logo into it.
-
-The tools were written with LLM assistance (Claude, through Claude Code). The
-translation itself is Team Rocket Slime's. Most of the width fixes are line breaks
-placed by a script that measures each line against the game's own font.
-
-Compared with RC1, 1041 script strings and 145 naval-battle shouts are now worded
-differently. Fix-up 1's rewordings, about 60, came from Gemini's suggestions. The
-later ones (the game-over hints, the misspellings, the reads against the Japanese
-script, the character voice lines, the long-name rewordings) were drafted by Claude
-and mostly reviewed by another model before they went in; the last ninety or so,
-mostly added plurals, had no second review. Every changed line was measured against its box.
-Nobody fluent in Japanese has checked them by hand, so if something reads wrong to
-you, please open an [issue](../../issues).
+- [INSTALL.md](INSTALL.md): the longer install guide, with the GodMode9 steps, cartridges, Linux and leftover RC1 files
+- [RELEASE_NOTES.md](RELEASE_NOTES.md): what each fix-up changed
+- [TESTING.md](TESTING.md): what has been checked, where, and what hasn't
+- [docs/ROM_PATCH.md](docs/ROM_PATCH.md): how the patch works. The build scripts are in [tools/](tools/).
 
 ## Credits
 
-Translation and the RC1 patch:
-[Team Rocket Slime](https://github.com/teamrocketslime/RS3DS-Releases).
-Fix-up: Akoi89. The patch is provided as is.
+- The translation and the RC1 patch are [Team Rocket Slime](https://github.com/teamrocketslime/RS3DS-Releases)'s work. The fix-up is by Akoi89 and is provided as is.
+- oho sent the first report from real hardware and confirmed the patch builds cleanly on Fedora.
+- rjl77 stuck with patching a cartridge dump through four rounds of checks until it worked, played the first cartridge dump on a console, and found the five text problems that fix-up 12 fixes.
+- The build scripts in `tools/` and the docs are under the [MIT license](LICENSE). That covers my own work only, not Team Rocket Slime's translation or the game's content.
 
-Thanks to oho for the first report from real hardware, and for confirming the patch
-builds cleanly on Fedora. Thanks to rjl77 for sticking with the cartridge route
-through four rounds of checks until it worked, for the first cartridge dump
-played on a console, and for the five text problems on a 3DS that fix-up 12 fixes.
+## <a name="how-it-works"></a>How the fixes were made
 
-The build scripts in `tools/` and the docs are under the MIT license
-([LICENSE](LICENSE)). That covers my own work only. Team Rocket Slime's translation
-and the game's content aren't mine to license, and the license doesn't cover them.
+The tooling was written with LLM assistance (Claude, through Claude Code). Compared with RC1, 1041 script strings and 145 naval battle shouts are now worded differently. The first 60 or so rewordings, in fix-up 1, came from Gemini's suggestions. The later ones were drafted by Claude and mostly reviewed by another model before they went in; the last ninety or so, mostly added plurals, had no second review. Every changed line was measured against its box.
