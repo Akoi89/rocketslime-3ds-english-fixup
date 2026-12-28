@@ -8,28 +8,45 @@ RC1 translation and the fix-up's changes inside. No SD files, no patcher, no Lum
 RC1's `code.ips` adds a loader in the padding after the end of .text (va 0x3EBCC8)
 and hooks the game in three places:
 
-| where | what RC1 does | ROM patch |
+| where | what RC1 does | ROM patch (fix-up 16) |
 |---|---|---|
-| va 0x100000 (entry) | reserves 1 MB RW at 0x0C000000 for the script | unchanged |
-| va 0x105900 | mounts the SD card as `_:` and reads `/fti/rocket_slime_3ds/tables.bin` with FSUSER_OpenFileDirectly (archive 9), no fallback | reads the game's own RomFS instead (below) |
-| va 0x2B0E1C (game's file open) | tries `_:/fti/rocket_slime_3ds/<path>` first, falls back to the RomFS file | unchanged: with no SD folder it falls back to the files built into RomFS |
+| va 0x100000 (entry) | reserves 1 MB RW at 0x0C000000 for the script | same, branch retargeted to the moved loader (0x3EBE88) |
+| va 0x105900 | mounts the SD card as `_:` and reads `/fti/rocket_slime_3ds/tables.bin` with FSUSER_OpenFileDirectly (archive 9), no fallback | branch retargeted (0x3EBEBC); reads the game's own RomFS instead (below) |
+| va 0x2B0E1C (game's file open) | tries `_:/fti/rocket_slime_3ds/<path>` first, falls back to the RomFS file | removed: the routine is retail again |
 
-Loader edits (each old word is asserted before patching):
+The last row changed in fix-up 16. Every file the game needs is in the rebuilt
+RomFS, but the hook still looked on the SD card first, about 540 misses before the
+title screen. A test build with the hook took 1 minute 50 to start on an original
+3DS; with the word at va 0x2B0E20 back to retail `E1A06000` (`mov r6, r0`) it
+started fast. In the moved-loader code that word was the branch `EA04EC51`; RC1
+itself branches from the word before, 0x2B0E1C.
+
+## Where the loader is now
+
+Since fix-up 15 (never released, so first shipped in 16) the loader is moved from
+0x3EBCC8 to 0x3EBE4C..0x3EBFF4, the end of the same page (`tools/loader_move.py`).
+The declared .text size ends at 0x3EBCC8, and when
+`sd:/luma/titles/000400000005C300/romfs` exists Luma writes 276 to 284 bytes there,
+over RC1's loader. The move also leaves the file-open function's `push` in place, so
+Luma can still find it, and in the SD update's copy redirects only `rom:` paths.
+This has been checked in a CPU simulation; on a console, fix-up 16 starts with an
+empty `romfs` folder there.
+
+Loader edits for the ROM (each old word is asserted before patching):
 
 | va | old | new |
 |---|---|---|
-| 0x3EBD70 | `mov r3, #9` (SD) | `mov r3, #3` (own RomFS) |
-| 0x3EBD84 | `mov r5, #3` (ASCII path) | `mov r5, #2` (binary path) |
-| 0x3EBD94 | `mov r5, #0x21` | `mov r5, #0xc` |
-| 0x3EBDBC | `mov r2, #0` (read offset) | `ldr r2, =0x4BD10` |
-| 0x3EBDCC | `ldr r4, [sp, #0x10]` (GetSize) | `ldr r4, =942610` |
-| literal 0x3EBE68 | 0x3EBCC8 (path string) | 0x3EBE70 (12 zero bytes) |
+| 0x3EBEF4 | `mov r3, #9` (SD) | `mov r3, #3` (own RomFS) |
+| 0x3EBF08 | `mov r5, #3` (ASCII path) | `mov r5, #2` (binary path) |
+| 0x3EBF18 | `mov r5, #0x21` | `mov r5, #0xc` |
+| 0x3EBF40 | `mov r2, #0` (read offset) | `ldr r2, =0x4BD10` |
+| 0x3EBF50 | `ldr r4, [sp, #0x10]` (GetSize) | `ldr r4, =942610` |
+| literal 0x3EBFEC | 0x3EBE4C (path string) | 0x3EBE40 (12 zero bytes) |
 
-Two more words change with those: the literal pool slots the two `ldr` rows read from,
-at 0x3EBE80 (0x4BD10) and 0x3EBE84 (942610), which the build script writes into the free
-space after the loader. Nine words of the loader differ from RC1's. A word-by-word diff
-of the shipped code against retail plus RC1's `code.ips` finds those nine, the keyboard
-word and the six rank-name words below, and nothing else.
+The literal pool slots the two `ldr` rows read from are at 0x3EBFF4 (0x4BD10) and
+0x3EBFF8 (942610). Outside the move itself, the shipped code differs from retail plus
+RC1's `code.ips` with the loader moved in sixteen words: the eight above, the
+file-open word, the keyboard word and the six rank-name words below.
 
 One more word, outside the loader, since fix-up 2: the name-entry keyboard's reset
 routine calls its set-page function with page 0 (hiragana). The edit makes it page 2,
@@ -56,8 +73,9 @@ change together. The slot count stays 32.
 | 0x3BBED0 | getter stride `r1*17` | `r1*32` (`lsl r1, r1, #5`) |
 
 The player card has its own buffer, widened in fix-up 3; this one is the rank-up
-notice's. The SD update's `code.ips` carries the same six words, which is why that
-download now changes the game's code too.
+notice's. The SD update's `code.ips` carries the same six words, the keyboard word
+and the moved loader. It keeps the file-open hook, because its files are on the SD
+card.
 
 Archive 3 with a 12-byte zero binary path opens RomFS level 3 raw, the same way
 libctru's romfsInit does. 0x4BD10 is where `tables.bin` sits in level 3 of the
@@ -87,7 +105,7 @@ outputs match the approved md5s (banner a07c524d..., icon 49bb0286...).
 
 ## Building it
 
-The build scripts are `tools/build_rom.py` (with `tools/home_banner.py`) and `tools/make_rom_xdelta.py` (they
+The build scripts are `tools/build_rom.py` (with `tools/loader_move.py` and `tools/home_banner.py`) and `tools/make_rom_xdelta.py` (they
 need 3dstool, ctrtool, xdelta3 and RC1's `code.ips`, which is inside
 `RS3DS-v1.0RC1.zip` on
 [Team Rocket Slime's releases page](https://github.com/teamrocketslime/RS3DS-Releases/releases)).
@@ -95,7 +113,30 @@ The build uses 3dstool with `--not-encrypt` and `--not-pad`, recompresses the co
 with `-z`, zeroes the card
 seed at 0x1010, and re-extracts every part to compare it with what went in. The patch is encoded against a copy of the retail
 file with its 0x4000 header scrambled (the decryptor writes a random card seed at
-0x1010..0x103B, so no two dumps match there), with `-a` and `-A`.
+0x1010..0x103B, so no two dumps match there), with `-a` and `-A`. Released patches
+since fix-up 10 also scramble 0xA00 bytes at 0x4000, 0x200 at 0x4C00 and the icon at
+0x224800 (0x36C0 bytes up to fix-up 14, 0x3800 in 16), so that cartridge dumps work; `tools/make_rom_xdelta.py` here does only the
+0x4000 header.
+
+## Verified for fix-up 16
+
+- the .cci is 395,366,400 bytes, sha256
+  bc37a8ba625312ced9feff7500ce6f48ac73d681150e1e52f357c10c91a567e7
+- its unpacked code has `E1A06000` at 0x2B0E20 and the loader words above; the first
+  byte used after the end of .text is at 0x3EBE4C, 388 bytes on
+- compared with fix-up 14's build files, 40 game files differ (38 layout archives,
+  `tables.bin` and `ShipBattleMessage.bmd`); `tables.bin` is still 942,610 bytes
+  (md5 06a189f9d9148cc5765c75468b17d22b)
+- patch 5,194,439 B, no local paths inside and no application header; decodes to the
+  same .cci from the real dump and from two card-like dumps, and a copy with one real
+  game byte changed in the RomFS is refused
+- the SD update's `tables.bin` equals the ROM's, and the script passed in a
+  simulation of GodMode9
+- Azahar: title, name entry, loading a save and Slimenia Harbor, with no `/fti`
+  lookups
+- a short run on an original 3DS from a CIA of this .cci: starts fast, plays
+  normally. An earlier build of 16, with the loader at the same address, started with an
+  empty `romfs` folder on the card. The SD update has not been run on a console
 
 ## Verified for fix-up 14
 
@@ -223,6 +264,6 @@ file with its 0x4000 header scrambled (the decryptor writes a random card seed a
 Each release is checked the same way. The patch size and result hash for every
 release are on its release page.
 
-Players who had RC1 installed must remove `sd:/fti/rocket_slime_3ds/` (it overrides
-the RomFS files) and `sd:/luma/titles/000400000005C300/code.ips` (Luma would apply
-RC1's code patch again and undo the loader edit).
+Players who had RC1 installed should remove `sd:/fti/rocket_slime_3ds/` and
+`sd:/luma/titles/000400000005C300/code.ips` (Luma would apply RC1's code patch
+again, which brings the SD lookups and the SD script loader back).

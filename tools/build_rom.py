@@ -13,8 +13,11 @@ No SD files, no Luma. Adapted from TGAA's build_rhdn_patches.py (same lessons:
    SD card only (FSUSER_OpenFileDirectly, archive 9). It now reads the game's own
    RomFS raw (archive 3, binary 12-zero path, as libctru does) at tables.bin's
    offset in RomFS level 3, fixed size. RC1's data redirect (SD first, RomFS
-   fallback) is untouched: with no SD folder it falls back to the files baked in.
+   fallback) is taken out: the file-open routine goes back to retail (0x2B0E20),
+   so the game opens the files baked into RomFS without looking on the SD card.
    Plus one word outside the loader: the name keyboard opens on ABC (0x3B61E8).
+   Fix-up 15: the loader is first moved clear of the bytes Luma3DS overwrites when a
+   luma/titles/<id>/romfs folder exists (loader_move.py).
 3b. exefs banner.bnr / icon.icn: English HOME menu banner logo and title text
     (home_banner.py, from the retail ExeFS + the overlay's Title_upper.arc).
 4. rebuild exefs (code recompressed with -z), cxi (--not-encrypt), cci (--not-pad),
@@ -37,6 +40,7 @@ T3 = os.path.join(ROOT, "_tools", "3dstool.exe")
 CT = os.path.join(ROOT, "Batch CIA 3DS Decryptor", "ctrtool.exe")
 IPS = os.path.join(HERE, "firm", "code.ips")
 CLEAN_CODE_MD5 = "ab181c1d3b7b81acfbf99d1e7b7b6d36"
+import loader_move  # noqa: E402
 SEED_OFF, SEED_LEN = 0x1010, 0x30
 # HOME banner / title text (home_banner.py): retail inputs and the approved outputs
 BANNER_JP_MD5, BANNER_EN_MD5 = "bd1d319afdd743b5aa372420a1f753c5", "a07c524dae51a701c5233c0d0cc16be0"
@@ -45,10 +49,11 @@ BASE = 0x100000
 TABLES_NAME = "tables.bin"
 
 # loader edit: (va, expected old word, new word, what)
-FREE = 0x3EBE70            # 400 zero bytes to 0x3EC000
-PATH_AT = FREE             # 12 zero bytes = binary RomFS path
-OFF_LIT = 0x3EBE80
-SIZE_LIT = 0x3EBE84
+# addresses are RC1's; at() gives where the moved loader (loader_move.py) has them
+at = loader_move.new
+PATH_AT = loader_move.ROM_PATH     # 12 zero bytes = binary RomFS path
+OFF_LIT = loader_move.ROM_OFF      # two words after the block
+SIZE_LIT = loader_move.ROM_SIZE
 
 
 def run(*a):
@@ -156,23 +161,22 @@ def main():
           % (l3, toff, tsize))
 
     # 3. code
+    loader_move.mixes(open(IPS, "rb").read(), open(j("exefs", "code.bin"), "rb").read())
     code = apply_ips(open(IPS, "rb").read(), open(j("exefs", "code.bin"), "rb").read())
+    code = bytearray(loader_move.relocate(bytes(code)))
     edits = [
-        (0x3EBD70, 0xE3A03009, 0xE3A03003, "archive 9 (SD) -> 3 (own RomFS)"),
-        (0x3EBD84, 0xE3A05003, 0xE3A05002, "file path type ASCII -> BINARY"),
-        (0x3EBD94, 0xE3A05021, 0xE3A0500C, "file path size 0x21 -> 12"),
-        (0x3EBDBC, 0xE3A02000, ldr_pc(2, 0x3EBDBC, OFF_LIT), "read offset 0 -> tables.bin offset"),
-        (0x3EBDCC, 0xE59D4010, ldr_pc(4, 0x3EBDCC, SIZE_LIT), "read size GetSize -> fixed"),
+        (at(0x3EBD70), 0xE3A03009, 0xE3A03003, "archive 9 (SD) -> 3 (own RomFS)"),
+        (at(0x3EBD84), 0xE3A05003, 0xE3A05002, "file path type ASCII -> BINARY"),
+        (at(0x3EBD94), 0xE3A05021, 0xE3A0500C, "file path size 0x21 -> 12"),
+        (at(0x3EBDBC), 0xE3A02000, ldr_pc(2, at(0x3EBDBC), OFF_LIT), "read offset 0 -> tables.bin offset"),
+        (at(0x3EBDCC), 0xE59D4010, ldr_pc(4, at(0x3EBDCC), SIZE_LIT), "read size GetSize -> fixed"),
         # name-entry keyboard: reset routine at 0x3B61CC calls SetPage(this, 0);
-        # page 2 is the ABC tab (KANA_TAB_RE.md, rendered 2026-09-11)
+        # page 2 is the ABC tab
         (0x3B61E8, 0xE3A01000, 0xE3A01002, "keyboard initial page hiragana -> ABC"),
-        # rank names in the rank-up notice: the game keeps the names it drops into a line
-        # ("{1F:xA0}" inserts; slot 10 is the rank name) in 32 slots of 17 halfwords, 16
-        # characters plus a NUL, so a longer rank name was cut off ("Sun-bright Princ").
-        # Make each slot 32 halfwords (31 characters plus a NUL), 17 -> 32. The slot table
-        # is allocated, initialised, written and read in four places, and all four use the
-        # slot size, so the alloc size, the constructor and the setter strides and caps,
-        # and the getter stride change together. The slot count stays 32.
+        # rank-name fix (fix-up 12):
+        # the runtime insert slots at [0x4D5BE0] ({1F:xA0}, slot 10 = rank name in the rank-up notice) held
+        # 32 x 17 halfwords, so a rank name was cut at 16 characters. Raise to 32 x 32 halfwords (31 chars + NUL):
+        # alloc, ctor, setter and getter stride all change together; the slot count stays 32.
         (0x100AA0, 0x00000442, 0x00000802, "insert slots alloc 2+32*0x22 -> 2+32*0x40"),
         (0x101900, 0xE08C220C, 0xE1A0228C, "slot ctor stride ip*17 -> ip*32"),
         (0x10190C, 0xE3A04010, 0xE3A0401F, "slot ctor cap 16 -> 31 (cosmetic)"),
@@ -181,7 +185,7 @@ def main():
         (0x3BBED0, 0xE0811201, 0xE1A01281, "slot getter stride r1*17 -> r1*32"),
     ]
     lit_edits = [
-        (0x3EBE68, 0x003EBCC8, PATH_AT, "file path ptr -> 12 zero bytes"),
+        (at(0x3EBE68), at(0x3EBCC8), PATH_AT, "file path ptr -> 12 zero bytes"),
     ]
     for va, old, new, what in edits + lit_edits:
         cur = struct.unpack_from("<I", code, va - BASE)[0]
@@ -192,8 +196,20 @@ def main():
         assert code[va - BASE:va - BASE + 4] == bytes(4), "literal slot 0x%X not free" % va
     struct.pack_into("<I", code, OFF_LIT - BASE, toff)
     struct.pack_into("<I", code, SIZE_LIT - BASE, len(tables))
+    # Put the file-open routine back as retail has it. RC1 looks on the SD card before every file; here every
+    # file is in the ROM. With those ~540 failed lookups a real original 3DS took 1:50 to reach the title;
+    # with this one word changed it started fast. The SD update still brings its own hook in code.ips.
+    o = loader_move.TRYOPEN - BASE
+    retail = open(j("exefs", "code.bin"), "rb").read()
+    struct.pack_into("<I", code, o + 4, loader_move.MOV_R6_R0)
+    assert code[o:o + 64] == retail[o:o + 64], "file-open routine is not retail"
+    # an old RC1 code.ips left on the card still gets its own whole loader and a sound way back
+    ips, k = open(IPS, "rb").read(), loader_move.OLD - BASE
+    mix, rc1 = apply_ips(ips, bytes(code)), apply_ips(ips, retail)
+    assert mix[k:k + loader_move.LEN - 1] == rc1[k:k + loader_move.LEN - 1] and mix[o:o + 64] == rc1[o:o + 64]
+    print("code: SD lookup before each file removed, file-open routine = retail")
     open(j("exefs", "code.bin"), "wb").write(code)
-    print("code: RC1 code.ips + %d loader edits applied" % (len(edits) + len(lit_edits) + 2))
+    print("code: RC1 code.ips, loader moved, %d edits applied" % (len(edits) + len(lit_edits) + 2))
 
     # 3b. HOME banner + HOME title text: made from the retail ExeFS and the overlay's title logo
     # (3dstool names the ExeFS entries banner.bnr / icon.icn)

@@ -149,6 +149,9 @@ before playing:
   sd:/fti/rocket_slime_3ds/
   sd:/luma/titles/000400000005C300/code.ips
 
+With that code.ips left there, the game goes back to looking for the SD files. If
+there's a romfs folder next to it too, it will probably crash as it starts.
+
 On an emulator, the same goes for its virtual SD card and any mod folder for
 this title.
 
@@ -159,9 +162,9 @@ Reports and details
 What the fix-up changes, how it's built, and the issue tracker:
 https://github.com/Akoi89/rocketslime-3ds-english-fixup
 
-Mostly tested in the Azahar emulator. It does boot and play on a real 3DS, but
-only the first areas have been seen there, so if you get further I'd like to
-hear how it went.
+Mostly tested in the Azahar emulator. It also runs on a real 3DS: fix-up 16 had a
+short run on mine, and one player got into the second island with fix-up 10. If
+you get further, I'd like to hear how it went.
 
 
 Credits
@@ -172,9 +175,9 @@ Fix-up: Akoi89. Provided as is.
 xdelta3: Joshua MacDonald, Apache License 2.0.
 
 The tools behind this fix-up were written with LLM assistance (Claude, through
-Claude Code), and the later rewordings were drafted by Claude and reviewed
-before they went in. Nobody fluent in Japanese has checked them by hand. The
-full statement is in the README on the GitHub page.
+Claude Code). The later rewordings were drafted by Claude and mostly reviewed by
+another model before they went in. Nobody fluent in Japanese has checked them by
+hand. The full statement is in the README on the GitHub page.
 """
 
 

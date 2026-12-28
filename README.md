@@ -6,55 +6,43 @@ on top, as a single xdelta patch for the Japanese game file. It isn't from Team
 Rocket Slime, and the translation is theirs. The title screen still says v1.0 RC1,
 that's expected.
 
-Everything is inside the patched game file. You don't need RC1's patcher, files on
-the SD card, or Luma game patching.
+With the main patch, everything is inside the patched game file. You don't need RC1's
+patcher, files on the SD card, or Luma game patching.
 
-Download the patch from the [Releases](../../releases) page. The latest release has
-the bare `.xdelta` and a `-RHDN.zip` with the same patch, xdelta3.exe, a drag-and-drop
-`apply_patch.bat` and a plain-text readme.
+Download it from the [Releases](../../releases) page. There are three files:
+
+- `-RHDN.zip` is the easiest one on Windows. It has the patch, xdelta3.exe, a
+  drag-and-drop `apply_patch.bat` and a plain-text readme.
+- The bare `.xdelta` is the same patch on its own.
+- `-SD-Update.zip` is for [playing from a cartridge](#playing-from-a-cartridge-cartridge--sd-update-requires-rc1),
+  and it does need RC1.
 
 ## What the fix-up changes
 
+- **Slow start.** RC1, and every fix-up up to 14, looks for a replacement on the SD
+  card before each file the game opens, about 540 failed lookups before the title screen. On
+  my original 3DS a test build that still did that took 1 minute 50 to start, and the
+  same build without it started fast (I didn't time it). I didn't time the older
+  releases. Fix-up 16's patched `.cci` no longer does it.
+- **The `romfs` folder crash.** Up to fix-up 14, a `romfs` folder for this game under
+  `sd:/luma/titles` could make Luma write over part of the patch's code and probably
+  crash the start. I've only seen that in a simulation. The code has moved, and fix-up
+  16 starts on my 3DS with an empty `romfs` folder there.
 - Dialogue and menus corrected against the Japanese script, including
   mistranslations, dropped facts, missing control codes and page breaks,
   clipped or inconsistent character names, and lines that ran wider than
   their text box and got split mid-word.
 - Character voices and the naval-battle shouts checked line by line against
-  the Japanese, including one shout an earlier fix-up had accidentally cut
-  short, and twelve of the recruitable monsters given their own speech quirk in
-  ordinary dialogue to match the one they already had in battle.
-- Smaller fixes throughout: the name keyboard, the two game-over hints, area
-  names on the map, rank names on the player card, the customise screen's
-  slot labels, and a number of misspellings.
+  the Japanese, and twelve of the recruitable monsters given their own speech quirk
+  in ordinary dialogue to match the one they already had in battle.
+- Map name tags, pop-up messages and goal lines that broke in the wrong place now
+  fit, requests for more than one thing have plurals, and place signs and title
+  cards use the same names as the text.
+- Smaller fixes throughout: the name keyboard, the two game-over hints, rank names,
+  the treasure password prize messages, the customise screen's slot labels, and a
+  number of misspellings.
 - The HOME Menu banner and the software's name now show in English instead
   of Japanese.
-- Fix-up 11: lines with your name in them break right after the name, so a wide
-  name no longer gets dialogue chopped partway through a word. Typos and grammar
-  slips are fixed, a few crude words in the 2019 script are toned down for an
-  all-ages game, one speaker plate is corrected, and one request line that had
-  been translated as a question about the past reads as the request it is.
-- Fix-up 12: five problems rjl77 found on a 3DS. Two naval battle tutorial lines
-  split a word across two lines, reward messages put the item on a line of its
-  own ("got 1" and then "Broadsword!"), a few long names in the shop and ship
-  customise lists lost their last letter to a second line, and a rank name over 16
-  letters was cut off in the rank-up message ("Sun-bright Princ"). That last one
-  is a change to the game's code, so it's in both the patch and the SD update.
-- Fix-up 13: every line checked again against the box it really appears in, and the
-  notice and narration boxes turned out to split words the same way dialogue does.
-  About 120 lines could split a word onto a new line, or push the last word out of
-  the box, when your name or an inserted item, crew member or place name was long.
-  They now break between words. Reward messages put "got" and the reward on two lines
-  (the name and "got", then "1 Broadsword!") so a long reward name, and some rewards
-  are crew members, can't push the line out of the box; fix-up 12's one-line version
-  only fit short ones. One naval tutorial line is reworded to fit with any name, and
-  a rank name that carried a stray line break no longer pushes the rank-up "!" onto a
-  third row. Only the script changed; the game's code is the same as fix-up 12's.
-- Fix-up 14: the four small pictures that name the Hull, Bow, Mast and Decor slots on the
-  ship customise screen. Fix-up 6 had re-lettered them, but the lettering came out soft
-  and heavy next to the rest of the screen. They're now redrawn by hand in the game's own
-  blocky lettering, with the same colours and outline as the original English patch's,
-  and they fit their plates cleanly. Nothing else changed: the script and the game's code
-  are the same as fix-up 13's.
 
 ## If something looks wrong
 
@@ -67,11 +55,11 @@ Two things are already known, so they're not a surprise:
 
 - **The title screen still says v1.0 RC1.** This is a fix-up layered on Team Rocket
   Slime's release, not a new version of it, so their version number stays.
-- **Most of the game has never been seen running.** The furthest anyone has reported
-  is partway through the second island, which rjl77 reached on a console from a
-  cartridge dump without seeing anything off in the text, menus or maps, along with
-  part of a naval battle. The customise screen and the player card were checked in
-  the files and haven't been confirmed on screen. If you get further than that,
+- **Most of the game has never been seen running.** Nobody has played it through. The
+  furthest anyone has reported is into the second island and part of a naval battle,
+  which rjl77 reached on a console with fix-up 10. Many menus, the customise screen,
+  the player card, the maps and a naval battle have since been opened on an emulator
+  with a test-only patch, which isn't the same as playing to them. If you get further,
   I'd like to hear how it went either way. [TESTING.md](TESTING.md) is the full
   account of what has and hasn't been checked.
 
@@ -98,27 +86,36 @@ a real cartridge dump this way with fix-up 10 and got the right file.
 
 ## How to apply
 
-Use any xdelta patcher (xdelta UI, Delta Patcher, or xdelta3 itself) with your
-decrypted `.cci` as the source and `Rocket-Slime-3DS-EN-RC1-fixup14.xdelta` as the
+On Windows, unpack the `-RHDN.zip` and drag your decrypted `.cci` onto
+`apply_patch.bat`.
+
+Updating from an earlier fix-up? Patch a clean decrypted copy of the Japanese game
+again, not the file you patched last time.
+
+Or use any xdelta patcher (xdelta UI, Delta Patcher, or xdelta3 itself) with your
+decrypted `.cci` as the source and `Rocket-Slime-3DS-EN-RC1-fixup16.xdelta` as the
 patch. With xdelta3 from a command line:
 
-    xdelta3 -d -B 1073741824 -s "your-decrypted.cci" Rocket-Slime-3DS-EN-RC1-fixup14.xdelta Rocket-Slime-3DS-EN.cci
+    xdelta3 -d -B 1073741824 -s "your-decrypted.cci" Rocket-Slime-3DS-EN-RC1-fixup16.xdelta Rocket-Slime-3DS-EN.cci
 
 If the patcher says the source doesn't match, your file isn't the decrypted
 Japanese game, or it was made a different way. The exact wording you'll see from
 xdelta3 is `target window checksum mismatch`, and it almost always means the dump,
 not the patch. Read the box above about GodMode9's own decrypt before anything else.
 
-The patched file should have this SHA-256:
+The patched file is 395,366,400 bytes and should have this SHA-256:
 
-    0bcba4cd443993b71238204142f549c9ee6649aa3799b1a5d08e9a5d6e878dce
+    bc37a8ba625312ced9feff7500ce6f48ac73d681150e1e52f357c10c91a567e7
 
 In Windows PowerShell: `Get-FileHash Rocket-Slime-3DS-EN.cci`
 
+On a console you have a choice: install the `.cci` directly with GodMode9, or
+convert it to a CIA and install that.
+
 ## Playing from a cartridge: Cartridge / SD Update (Requires RC1)
 
-If you own the cartridge and don't want to dump it, there's a second download:
-`Rocket-Slime-3DS-EN-RC1-fixup14-SD-Update.zip`. It's a GodMode9 script that updates
+If you own the cartridge and don't want to dump it, use the third download:
+`Rocket-Slime-3DS-EN-RC1-fixup16-SD-Update.zip`. It's a GodMode9 script that updates
 Team Rocket Slime's RC1 install on your SD card to this fix-up, the same files RC1
 uses, so the game keeps running straight from the cartridge (or an installed copy).
 
@@ -132,89 +129,58 @@ README.txt.
 This one needs the SD files, so skip the "If you had RC1 installed before" section
 below: that's only for the patched `.cci`.
 
-This update changes the game's code as well as the script now: its `code.ips` is
-RC1's plus the keyboard word and a few more words that let a rank name be 31 letters
-long instead of 16 in the rank-up message. That code change is the same one fix-up 12
-made; fix-up 13 and 14 added no further code changes. Fix-up 14's one change, the
-ship customise screen's four slot labels, is in this update too. Nothing else about how
-it's installed is different.
+This route still looks on the SD card before each file, because its files live there,
+so it will probably still start slowly. I haven't timed it.
+
+This update changes the game's code as well as the script. Its `code.ips` is RC1's
+with three changes: the name keyboard opens on the ABC tab, names the game drops into
+a line (like rank names) can be up to 31 letters instead of 16, and the part that
+loads the English files has moved, because Luma could write over it if you had a
+`romfs` folder for this game. The HOME Menu banner stays Japanese
+this way, because the SD card can't change it.
 
 It's been checked here, not on a console: the script was run in a simulation of
-GodMode9, and the fix-up 9 version's files were booted in Azahar with the untouched
-Japanese game. This version's files differ from those in the script text, two layout
-files and that code change, so they haven't had that boot test. If you try it on a
-real 3DS, please tell me how it went in the [issues](../../issues) tab.
+GodMode9. An earlier version of these files was booted in Azahar with the untouched
+Japanese game, but this version's files haven't had that boot test. If you try it on
+a real 3DS, please tell me how it went in the [issues](../../issues) tab.
 
 ## If you had RC1 installed before
 
 RC1 puts files on the SD card, and they get in the way of this version. Delete or
 rename these before playing:
 
-- `sd:/fti/rocket_slime_3ds/` (the game uses these instead of the ones in the patched file)
+- `sd:/fti/rocket_slime_3ds/` (RC1's files. The patched game doesn't read them any more,
+  but it will again if the old `code.ips` below is still there)
 - `sd:/luma/titles/000400000005C300/code.ips` (Luma would patch the game a second
-  time and it would go back to looking for the SD files)
+  time and it would go back to looking for the SD files. If there's a `romfs` folder
+  next to it too, an old `code.ips` from RC1 or one of my earlier SD updates will
+  probably crash the game as it starts)
+
+If the patched game still starts slowly, look for that old `code.ips` first.
 
 On an emulator, the same goes for its virtual SD card and any mod folder for this
 title.
 
 ## Tested on
 
-The Azahar emulator, booted with no SD files at all. Only the start of the game has
-been played that way: title, name entry, the prologue and the first tutorial. Changed
-dialogue was checked on screen by swapping lines into those early scenes, but the
-customise screen, naval battles, the map and the player card have only been checked
-in the files, not seen running.
+I ran the final fix-up 16, installed as a CIA, on my own original 3DS on 2026-12-27.
+It starts fast and plays fine. That was a short run, not a playthrough. An earlier
+build of fix-up 16 also started with an empty `romfs` folder for this game on the card. The SD update zip hasn't been
+run on a console.
 
-It does run on a real 3DS. I launched fix-up 10 on mine and it booted and played,
-though I didn't get far. oho built fix-up 10 on Fedora, installed the patched
-`.cci` straight from GodMode9 without converting it to a CIA first, and said the
-first few areas looked fine on hardware. rjl77 dumped a Japanese retail cartridge,
-patched that dump, converted the result to a CIA and got it running on a New 3DS XL,
-so the cartridge route works from start to finish too. rjl77 has since played into
-the second island and part of a naval battle that way and hasn't seen anything off in
-the text. The game froze once for them when they pressed HOME from the pause menu. I
-haven't been able to tie that to the patch, so if it happens to you, please tell me
-which menu you were on.
+In the Azahar emulator, fix-up 16's `.cci` booted, took a name, loaded a save and
+reached Slimenia Harbor. Other screens were opened on earlier fix-up 16 builds with a
+test-only patch; [TESTING.md](TESTING.md) says which.
 
-Fix-up 11 has been booted on the Azahar emulator, and I looked at the changed lines
-there with the widest possible name. It hasn't been run on a 3DS yet. The runs on
-hardware above were fix-up 10, and fix-up 11 changes only the script. If you try it
-on a console, I'd like to hear how it went.
-
-Fix-up 12 changes the script, two layout files and a few words of the game's code.
-
-It boots on the Azahar emulator. A test build there also showed the longer name slot
-holding a long test string in full, where fix-up 11's code cut the same string short,
-and the two re-broken tutorial lines displayed cleanly in an ordinary dialogue box.
-
-The shop and customise lists, the rank-up message and the naval battle tutorial are
-places I couldn't reach on the emulator, so those fixes were checked by measuring the
-text against the boxes, not by watching them. Fix-up 12 hasn't been run on a 3DS yet.
-If you try it on a console, I'd like to hear how it went, the rank-up message and the
-shop lists especially.
-
-Fix-up 13 changes only the script. I re-measured every line against the box it appears
-in, and on the emulator I checked how wide a line can be before the game wraps it.
-
-It boots on the Azahar emulator, and the opening narration now breaks cleanly. A test build
-there also showed four of the changed lines (the engine room line, a "cleared" notice, a
-reward line and the Leo Sword parts line) breaking between words, nothing past the edge.
-
-Fix-up 14 changes one layout file, the ship customise screen's four slot labels; the
-script and the game's code are the same as fix-up 13's. I checked the four pictures as
-decoded images from the built game file. The patched game boots on the Azahar emulator and the
-opening reads the same as fix-up 13's. I haven't seen the customise screen running, so I can't
-say yet how the labels sit in their plates on screen. Tell me if one looks off.
-
-So you have a choice on a console: install the `.cci` directly with GodMode9, or
-convert it to a CIA and install that. I've built a CIA here too, checked it reads
-back byte for byte, and installed it in Azahar, where the HOME Menu shows the
-English banner and name and the game starts from there.
+The game froze once for rjl77, on fix-up 10, when they pressed HOME from the pause
+menu. I haven't been able to tie that to the patch, so if it happens to you, please
+tell me which menu you were on.
 
 ## How it works
 
 RC1 loads its script from the SD card at boot. This patch builds the script and
-RC1's files into the game itself and changes where RC1's loader reads from. The
+RC1's files into the game itself, changes where RC1's loader reads from, moves that
+loader, and stops the game checking the SD card before each file. The
 details are in [docs/ROM_PATCH.md](docs/ROM_PATCH.md). The English HOME Menu banner is
 made the same way, from your own game file: the build takes the Japanese banner and puts
 RC1's English title-screen logo into it.
@@ -223,11 +189,12 @@ The tools were written with LLM assistance (Claude, through Claude Code). The
 translation itself is Team Rocket Slime's. Most of the width fixes are line breaks
 placed by a script that measures each line against the game's own font.
 
-Compared with RC1, 522 script strings and 42 naval-battle shouts are now worded
+Compared with RC1, 1041 script strings and 145 naval-battle shouts are now worded
 differently. Fix-up 1's rewordings, about 60, came from Gemini's suggestions. The
-later ones (the game-over hints, the misspellings, the full read against the Japanese
+later ones (the game-over hints, the misspellings, the reads against the Japanese
 script, the character voice lines, the long-name rewordings) were drafted by Claude
-and reviewed by Gemini before they went in. Each line was measured against its box.
+and mostly reviewed by another model before they went in; the last ninety or so,
+mostly added plurals, had no second review. Every changed line was measured against its box.
 Nobody fluent in Japanese has checked them by hand, so if something reads wrong to
 you, please open an [issue](../../issues).
 
