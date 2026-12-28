@@ -59,7 +59,8 @@ seen on screen.
 
 ## What is unknown
 
-Nobody has played the game through, on an emulator or on hardware, and most of it has
-never been seen running in normal play. No fluent Japanese reader has gone back over
+A player on Reddit finished the game on a real console with an earlier version and saw
+two issues. I don't know which version it was or what the issues were. Nobody has
+reported a full run on fix-up 16, and I haven't seen most of the game in normal play. No fluent Japanese reader has gone back over
 the rewordings by hand. If you get further than what's above, a report in the issues
 tab is the only way this list gets shorter.

@@ -55,9 +55,10 @@ Two things are already known, so they're not a surprise:
 
 - **The title screen still says v1.0 RC1.** This is a fix-up layered on Team Rocket
   Slime's release, not a new version of it, so their version number stays.
-- **Most of the game has never been seen running.** Nobody has played it through. The
-  furthest anyone has reported is into the second island and part of a naval battle,
-  which rjl77 reached on a console with fix-up 10. Many menus, the customise screen,
+- **Most of the game hasn't been checked on screen.** A player on Reddit finished it on
+  a real console with an earlier version and saw two issues, but I don't have the
+  details. Nobody has reported a full run on fix-up 16 yet. The most detailed report is
+  rjl77's, into the second island and part of a naval battle with fix-up 10. Many menus, the customise screen,
   the player card, the maps and a naval battle have since been opened on an emulator
   with a test-only patch, which isn't the same as playing to them. If you get further,
   I'd like to hear how it went either way. [TESTING.md](TESTING.md) is the full

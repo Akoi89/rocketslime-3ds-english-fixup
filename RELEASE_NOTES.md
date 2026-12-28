@@ -86,9 +86,10 @@ Japanese game file.
   Slime's release, not a new version of it, so their version number stays.
 - Nobody fluent in Japanese has checked the fix-up's rewordings by hand. They were
   compared with the Japanese script using AI tools, so if a line reads wrong, tell me.
-- Most of the game has never been seen running, and nobody has played it through. The
-  furthest anyone has reported is into the second island and part of a naval battle,
-  which rjl77 reached on a console with fix-up 10. Many menus, the customise screen,
+- Most of the game hasn't been checked on screen. A player on Reddit finished it on a
+  real console with an earlier version and saw two issues, but I don't have the details.
+  Nobody has reported a full run on fix-up 16 yet. The most detailed report is rjl77's,
+  into the second island and part of a naval battle with fix-up 10. Many menus, the customise screen,
   the player card, the maps and a naval battle have since been opened on an emulator
   with a test-only patch. [TESTING.md](TESTING.md) is the full account of what has and
   hasn't been checked.
