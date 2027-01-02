@@ -1,6 +1,6 @@
 # Rocket Slime 3DS - Updated English Patch
 
-Team Rocket Slime translated *Slime MoriMori Dragon Quest 3*, the Japan-only third Rocket Slime game, into English and released it as [v1.0 RC1](https://github.com/teamrocketslime/RS3DS-Releases). This is an unofficial update to that translation. It corrects mistranslated naval battle orders, story dialogue and item descriptions, fixes text that overflowed or was cut off, and removes the SD card check RC1 makes before every file the game opens ([details](#performance)).
+Team Rocket Slime translated *Slime MoriMori Dragon Quest 3*, the Japan-only third Rocket Slime game, into English and released it as [v1.0 RC1](https://github.com/teamrocketslime/RS3DS-Releases). This is an unofficial update to that translation. It corrects mistranslated naval battle orders, story dialogue and item descriptions, fixes text that overflowed or was cut off, and, in the full patch, removes the SD card check RC1 makes before every file the game opens ([details](#performance)).
 
 The full translation is included in one patch for your own copy of the Japanese game.
 
@@ -63,7 +63,7 @@ You don't need RC1's patcher, RC1's files on the SD card or Luma's game patching
 
 If you already have RC1, an older SD update or an older fix-up, read [Updating](#updating) before you start.
 
-1. In GodMode9, build a CIA of the game. **Don't decrypt or trim it in GodMode9.** Copy the encrypted CIA to your PC. The menu steps are in the installation guide, for an [installed game](INSTALL.md#getting-the-right-dump) or a [cartridge](INSTALL.md#dumping-from-a-cartridge).
+1. In GodMode9, build a CIA of the game. If it offers Build CIA (legit) and Build CIA (standard), pick **legit**. **Don't decrypt or trim it in GodMode9.** Copy the encrypted CIA to your PC. The menu steps are in the installation guide, for an [installed game](INSTALL.md#getting-the-right-dump) or a [cartridge](INSTALL.md#dumping-from-a-cartridge).
 2. Extract Batch CIA 3DS Decryptor to a new folder, put the CIA in it and run `Batch CIA 3DS Decryptor.bat`. It makes a file ending in `-decrypted.cci`.
 3. Right-click the `-decrypted.cci` file, choose Properties and check Size, not Size on disk. It must be 393,957,376 bytes. If it isn't, stop and see [Patch errors](INSTALL.md#patch-errors).
 4. Download `Rocket-Slime-3DS-EN-RC1-fixup16-RHDN.zip`, listed under Assets on the [latest release](https://github.com/Akoi89/rocketslime-3ds-english-fixup/releases/latest), and extract it to another new folder.

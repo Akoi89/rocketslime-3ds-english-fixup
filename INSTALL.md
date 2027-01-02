@@ -16,7 +16,7 @@
 - The game is CTR-P-AMRJ, title ID 000400000005C300. The patch doesn't contain it.
 - Start GodMode9 by holding START while you power on. Menu names can differ a little between its versions.
 - To get to an installed copy, press HOME, choose Title manager and the SD card, press A on the title, then Manage Title.
-- Choose Build CIA. If GodMode9 offers **Build CIA (standard)** and **Build CIA (legit)**, take standard, because that's what I made the patch from. If the patch refuses the file later, try legit.
+- Choose Build CIA. If GodMode9 offers **Build CIA (standard)** and **Build CIA (legit)**, take **legit**, which leaves the game encrypted. Standard decrypts while it builds.
 - **Don't use any decrypt or trim option.** The CIA should still be encrypted when it leaves the 3DS.
 - GodMode9 saves it in `sd:/gm9/out`. Copy it to your PC and run Batch CIA 3DS Decryptor on it there.
 - The decryptor gives you a `.cci` of 393,957,376 bytes. Feed that straight to the patch. Don't rebuild, trim or re-pack it first.
@@ -33,7 +33,7 @@ A tester patched a real cartridge dump this way with fix-up 10 and got the right
 
 `apply_patch.bat` stops if the file isn't 393,957,376 bytes. If the size is right but the bytes aren't, xdelta3 says `target window checksum mismatch`. Either way, the cause is almost always how the game was dumped or decrypted:
 
-- GodMode9 decrypted or trimmed it. That gives you a file of the right size with different contents. Running the PC decryptor on it afterwards doesn't fix it. Dump the game again, encrypted, and decrypt it on the PC.
+- GodMode9 decrypted or trimmed it, or it was built with Build CIA (standard). That gives you a file of the right size with different contents. Running the PC decryptor on it afterwards doesn't fix it. Dump the game again, encrypted, and decrypt it on the PC.
 - It's a raw `.3ds` cartridge image. Use [Build CIA](#dumping-from-a-cartridge) instead.
 - It's a file you already patched. Every fix-up needs a clean copy of the Japanese game.
 
