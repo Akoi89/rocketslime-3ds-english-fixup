@@ -1,10 +1,10 @@
-# Install guide, the longer version
+# Installation guide
 
-The short walkthrough is in the [README](README.md#install). This page has everything around it.
+<a name="install-guide-the-longer-version"></a>The short version is in the [README](README.md#installation). This page has the GodMode9 menu steps, cartridge dumps, patch errors, Linux, and what to do with files left over from RC1.
 
 - [Getting the right dump](#getting-the-right-dump)
 - [Dumping from a cartridge](#dumping-from-a-cartridge)
-- [Why the patch gets refused](#why-the-patch-gets-refused)
+- [Patch errors](#patch-errors)
 - [Patching by hand](#patching-by-hand)
 - [Checking the result](#checking-the-result)
 - [Installing the patched game](#installing-the-patched-game)
@@ -29,15 +29,15 @@ Skip the raw `.3ds` cartridge image. Decrypted, it comes out bigger, because a c
 
 A tester patched a real cartridge dump this way with fix-up 10 and got the right file.
 
-## Why the patch gets refused
+## <a name="why-the-patch-gets-refused"></a>Patch errors
 
-`apply_patch.bat` stops if the file isn't 393,957,376 bytes. If the size is right but the bytes aren't, xdelta3 says `target window checksum mismatch`. Either way it's almost always the dump:
+`apply_patch.bat` stops if the file isn't 393,957,376 bytes. If the size is right but the bytes aren't, xdelta3 says `target window checksum mismatch`. Either way, the cause is almost always how the game was dumped or decrypted:
 
-- **GodMode9 decrypted or trimmed it.** That gives you a file of the right size with different bytes in it. Running the PC decryptor on it afterwards doesn't rescue it. Dump the game again, encrypted, and decrypt it on the PC.
-- **It's a raw `.3ds` cartridge image.** Use [Build CIA](#dumping-from-a-cartridge) instead.
-- **It's a file you already patched.** Every fix-up needs a clean copy of the Japanese game.
+- GodMode9 decrypted or trimmed it. That gives you a file of the right size with different contents. Running the PC decryptor on it afterwards doesn't fix it. Dump the game again, encrypted, and decrypt it on the PC.
+- It's a raw `.3ds` cartridge image. Use [Build CIA](#dumping-from-a-cartridge) instead.
+- It's a file you already patched. Every fix-up needs a clean copy of the Japanese game.
 
-A size of 393,957,376 bytes is **not** proof the file is the right one. This has caught a few people on my other patches.
+A size of 393,957,376 bytes is **not** proof the file is the right one.
 
 ## Patching by hand
 
@@ -64,7 +64,9 @@ The game doesn't show the fix-up's number anywhere, so the hash is how to tell w
 
 ## Installing the patched game
 
-Back up your save first if the Japanese game is installed, because the patched game replaces it.
+If the Japanese game is installed, back up its save with Checkpoint or JKSM first. The patched game replaces the installed one, so install it over the top without deleting the game.
+
+If you've used RC1 or one of my older SD updates, [remove the leftover files](#if-you-had-rc1-installed-before) before you play.
 
 1. Copy `Rocket-Slime-3DS-EN.cci` to your SD card. Any folder will do.
 2. Start GodMode9, open the SD card, find the file and press A.
@@ -78,8 +80,8 @@ If you'd rather use FBI, choose **Build CIA from file** in that same menu and in
 
 RC1 puts files on the SD card, and they get in the way of the patched game. Delete or rename these before you play:
 
-- **`sd:/fti/rocket_slime_3ds/`** has RC1's files. The patched game doesn't read them, but it will again if the old `code.ips` below is still there.
-- **`sd:/luma/titles/000400000005C300/code.ips`** makes Luma patch the game a second time, so it goes back to looking for the files on the SD card and starts slowly. If there's a `romfs` folder next to it too, an old `code.ips` from RC1 or one of my earlier SD updates will probably crash the game as it starts.
+- `sd:/fti/rocket_slime_3ds/` has RC1's files. The patched game doesn't read them, but it will again if the old `code.ips` below is still there.
+- `sd:/luma/titles/000400000005C300/code.ips` makes Luma patch the game a second time, so it goes back to looking for the files on the SD card and starts slowly. If there's a `romfs` folder next to it too, an old `code.ips` from RC1 or one of my earlier SD updates will probably crash the game as it starts.
 
 If the patched game still starts slowly, look for that old `code.ips` first.
 
@@ -97,14 +99,14 @@ You need Luma3DS and GodMode9. RC1 has to be on the card first. Already used one
 4. Say yes to the question, and press A when GodMode9 says the patch was applied. When it says it's done, power off.
 5. Hold SELECT while you power on, make sure game patching is on in Luma's settings, and save.
 
-Good to know:
+Notes on the SD update:
 
-- **It checks every file before it touches the game's folder,** and keeps RC1's files as a backup, so it needs about 100 MB free. Running it twice is harmless.
-- **If it says RC1 isn't installed or its files don't match,** run RS3DS-Patcher again, then this script again.
-- **To go back to plain RC1,** run RS3DS-Patcher again.
-- **Don't delete RC1's files.** This route needs them.
-- **The HOME Menu banner stays Japanese,** because the SD card can't change it.
-- **It will probably still start slowly.** The files live on the SD card, so the game has to look there before each one. I haven't timed it.
-- **It changes the game's code too.** Its `code.ips` is RC1's file with three changes. The name keyboard opens on the ABC tab. Names the game puts into a line, like rank names, can be up to 31 letters instead of 16. I also moved the part that loads the English files, because Luma could write over it if you have a `romfs` folder for this game.
+- The script checks every file before it touches the game's folder and keeps RC1's files as a backup, so it needs about 100 MB free. Running it twice is harmless.
+- If it says RC1 isn't installed or its files don't match, run RS3DS-Patcher again, then this script again.
+- To go back to plain RC1, run RS3DS-Patcher again.
+- Don't delete RC1's files. This method needs them.
+- The HOME Menu banner stays Japanese, because the SD card can't change it.
+- The game will probably still start slowly. The files live on the SD card, so the game has to look there before each one. I haven't timed it.
+- It changes the game's code too. Its `code.ips` is RC1's file with three changes. The name keyboard opens on the ABC tab. Names the game puts into a line, like rank names, can be up to 31 letters instead of 16. I also moved the part that loads the English files, because Luma could write over it if you have a `romfs` folder for this game.
 
-**It hasn't been run on a console yet.** The script was run in a simulation of GodMode9, and an earlier version of these files was booted in Azahar with the untouched Japanese game. This version's files haven't had that boot test. If you try it on a real 3DS, please tell me how it went in [the playtesting thread](https://github.com/Akoi89/rocketslime-3ds-english-fixup/issues/1).
+The SD update hasn't been run on a console yet. The script was run in a simulation of GodMode9, and an earlier version of these files was booted in Azahar with the untouched Japanese game. This version's files haven't had that boot test. If you try it on a real 3DS, please tell me how it went in [the playtesting thread](https://github.com/Akoi89/rocketslime-3ds-english-fixup/issues/1).

@@ -60,7 +60,7 @@ Six more words since fix-up 12, for the rank-up message. The game keeps the name
 drops into a line (the `{1F:xA0}` inserts; slot 10 is the rank name) in 32 slots of 17
 halfwords, 16 characters and a NUL, so a longer rank name was cut off ("Sun-bright
 Princ"). Each slot is now 32 halfwords, 31 characters and a NUL. The table is allocated,
-initialised, written and read in four places and all of them use the slot size, so they
+initialized, written and read in four places and all of them use the slot size, so they
 change together. The slot count stays 32.
 
 | va | old | new |
@@ -96,7 +96,7 @@ it fits the ExeFS as it was.
 
 `icon.icn` (SMDH) gets "Dragon Quest Heroes: Rocket Slime 3" as the short title,
 "Dragon Quest Heroes: Rocket Slime 3" / "Pirate & Platywag" as the long title and
-"SQUARE ENIX" as publisher, in all 12 language slots. The icon picture and every
+"SQUARE ENIX" as publisher, in all 12 language slots. The icon image and every
 other field are unchanged.
 
 Neither file is stored in this repo: both are made at build time from the player's
@@ -141,24 +141,24 @@ since fix-up 10 also scramble 0xA00 bytes at 0x4000, 0x200 at 0x4C00 and the ico
 ## Verified for fix-up 14
 
 - one archive differs from fix-up 13's: `Layout/Customize/Ship_lower.arc`, the ship
-  customise screen's layout. Compared with fix-up 13's .cci, the RomFS file list is
+  customize screen's layout. Compared with fix-up 13's .cci, the RomFS file list is
   identical (3,820 files) and that archive is the only file that differs; inside it the
   entry table is identical (51 entries, same offsets and sizes) and only the four slot-label
-  pictures (`top_body`, `top_bow`, `top_mast`, `top_accessory`, each 8,232 bytes, 95 x 22
-  RGBA4) differ, 16,556 bytes in all, with the same picture footers as before
+  textures (`top_body`, `top_bow`, `top_mast`, `top_accessory`, each 8,232 bytes, 95 x 22
+  RGBA4) differ, 16,556 bytes in all, with the same texture footers as before
 - the script is the same file as fix-up 13's (`tables.bin`, 942,610 bytes, md5
   a34d0e96b4a86b2b5d3832a8eff0037b, equal in both ROMs)
 - the ExeFS is identical to fix-up 13's byte for byte (code, banner, icon, logo, exheader
   and plain region), so every code word above is as it was; the NCCH header and its
   card-info copy differ by 31 bytes each, which is the RomFS hash
 - the .cci is 395,370,496 bytes
-- the four pictures decoded from the built .cci equal the finished redraws pixel for pixel
+- the four textures decoded from the built .cci equal the finished redraws pixel for pixel
   (0 of 2,090 differ in each, alpha included); the same decode of fix-up 13's .cci differs
   by 519, 502, 594 and 730 pixels
 - patch 5,406,659 B, no local paths inside and no application header; decodes to the same
   .cci (sha256 0bcba4cd443993b71238204142f549c9ee6649aa3799b1a5d08e9a5d6e878dce) from the
   real dump, from two dumps with a different random seed and from two card-like dumps with
-  the header, ExeFS header and icon bytes also randomised; a copy with one real game byte
+  the header, ExeFS header and icon bytes also randomized; a copy with one real game byte
   changed in the RomFS is refused. No freshly decrypted copy was tried as a source
 - the SD update carries the changed layout (its `update.bpm` covers the whole game data
   folder, and `Ship_lower.arc` is patched in it); its `code.ips` is byte for byte the one
@@ -166,7 +166,7 @@ since fix-up 10 also scramble 0xA00 bytes at 0x4000, 0x200 at 0x4C00 and the ico
   in a simulation of GodMode9 passed every check
 - Azahar: the final ROM boots (title, name entry, opening narration, first two Hooly pages,
   read row for row the same as fix-up 13's); nothing saved, saves unchanged by hash
-- not checked: the customise screen was not reached on the emulator, so how the four pictures
+- not checked: the customize screen was not reached on the emulator, so how the four textures
   sit in its plates is unseen
 
 ## Verified for fix-up 13
@@ -182,7 +182,7 @@ since fix-up 10 also scramble 0xA00 bytes at 0x4000, 0x200 at 0x4C00 and the ico
 - patch 5,407,965 B, no local paths inside and no application header; decodes to the
   same .cci (sha256 4c297c2210ff57189e198b13e6f2a44cc79011685e57eed7fe591621d72363a7)
   from the real dump, from two dumps with a different random seed and from two
-  card-like dumps with the header, ExeFS header and icon bytes also randomised; a copy
+  card-like dumps with the header, ExeFS header and icon bytes also randomized; a copy
   with one real game byte changed in the RomFS is refused
 - the SD update's `code.ips` is byte for byte the one fix-up 12 shipped (6,551 bytes),
   its other patch file is fix-up 12's, and the `tables.bin` in its zip equals the ROM's
@@ -196,7 +196,7 @@ since fix-up 10 also scramble 0xA00 bytes at 0x4000, 0x200 at 0x4C00 and the ico
   and `Layout/Customize/Ship_lower.arc`) and six words of code. Compared with fix-up 11's
   .cci, the RomFS file list is identical (3,820 files) and the differing RomFS files are
   those three, each equal to its source file; the two layout files are the same size and
-  differ only in six edited letter-spacing floats (five in the shop, one in the customise
+  differ only in six edited letter-spacing floats (five in the shop, one in the customize
   list's parts-name pane)
 - the decompressed code differs from fix-up 11's in the six words above and nothing else;
   read back from the built .cci, 0x100AA0 is 0x802, 0x101900 is `lsl r2, ip, #5`,
@@ -208,7 +208,7 @@ since fix-up 10 also scramble 0xA00 bytes at 0x4000, 0x200 at 0x4C00 and the ico
 - patch 5,407,997 B, no local paths inside and no application header; decodes to the
   same .cci (sha256 189afd6e502c501f194a5dbdd7ef4856e220088ae9ffbd508184c44971b5f8b9)
   from the real dump, from two dumps with a different random seed and from two
-  card-like dumps with the header, ExeFS header and icon bytes also randomised; a copy
+  card-like dumps with the header, ExeFS header and icon bytes also randomized; a copy
   with one real game byte changed in the RomFS is refused
 - the SD update's `code.ips` (RC1's code plus the keyboard word and these six) applied to
   the clean code gives the same code as the ROM's, except for the loader words that only
@@ -230,7 +230,7 @@ since fix-up 10 also scramble 0xA00 bytes at 0x4000, 0x200 at 0x4C00 and the ico
 - patch 4,561,373 B, no local paths inside and no application header; decodes to the
   same .cci (sha256 1df12ba91fdebc5ebd7b8fb81e6ebbbb6bc702a28902bb874504796fd9e947f2)
   from the real dump, from two dumps with a different random seed and from two
-  card-like dumps with the header, ExeFS header and icon bytes also randomised; a copy
+  card-like dumps with the header, ExeFS header and icon bytes also randomized; a copy
   with one real game byte changed is refused
 
 ## Verified for fix-up 10 (2026-09-16, patch re-encoded 2026-09-26)
@@ -249,7 +249,7 @@ since fix-up 10 also scramble 0xA00 bytes at 0x4000, 0x200 at 0x4C00 and the ico
 - patch 4,561,520 B, no local paths inside; decodes to the same .cci
   (sha256 2e39f00d8bc13a098de173f4da553bce8d52ec1d1b34d365fff9f4c4e4be0db4) from the
   real dump, from dumps with a different random seed, and from a card-like dump with
-  the header, ExeFS header and icon bytes also randomised
+  the header, ExeFS header and icon bytes also randomized
 
 ## Verified for fix-up 9 (2026-09-14)
 

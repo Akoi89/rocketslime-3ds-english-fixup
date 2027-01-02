@@ -1,54 +1,65 @@
 # Release notes
 
-This is an unofficial fix-up on top of Team Rocket Slime's English RC1 translation of
-Slime MoriMori Dragon Quest 3 on 3DS; the translation, the RC1 patch and the choices
-in it are Team Rocket Slime's own work. This project only fixes things that were
-broken in that release, applied as a single xdelta patch to your own decrypted
-Japanese game file.
+This is an unofficial update to Team Rocket Slime's English RC1 translation of Slime
+MoriMori Dragon Quest 3 on 3DS. The translation and the RC1 patch are Team Rocket
+Slime's work. The update is a single xdelta patch for your own decrypted copy of the
+Japanese game.
 
-## What this build fixes
+## <a name="what-this-build-fixes"></a>Changes from RC1
 
-- **Slow start.** The game looked on the SD card for a replacement before every file
-  it opened. On a real original 3DS a test build that did this took 1 minute 50 to
-  start. The patched `.cci` no longer does it. The cartridge / SD update still has to,
-  so it's probably still slow.
-- **A crash with a `romfs` folder.** Another mod's `romfs` folder for this game could
-  make Luma write over part of the patch and probably stop it starting (seen only in a
-  simulation). The patch's code has moved out of the way.
-- **Text that ran outside its box.** Dialogue, notices, shop lists, reward and pop-up
-  messages, map name tags, goal lines and rank names used to split in the middle of a
-  word or push words out of sight. They're measured to fit now, long names included, though
-  I haven't seen every one on screen.
-- **Wrong or missing facts.** The script was read against the Japanese again: reversed
-  instructions, wrong places, dropped pages and facts, lines cleared before you could
-  read them, prize messages that didn't name
-  the prize, and requests for several things that had no plural.
-- **Naval-battle shouts and character voices.** Checked line by line against the
-  Japanese, restoring lines that had been softened, reversed, or made to sound like a
-  different character. Twelve recruitable monsters also carry their battle verbal tic
-  into ordinary dialogue.
-- **Names that didn't match.** Place signs and area title cards now use the same names
-  as the text, and Dr. Cid is Ducktor Cid everywhere.
-- **The keyboard and menus.** Name entry opens on the English letters with its missing
-  Z key back, leftover Japanese punctuation is gone, and clipped words like "Stor" on
-  the trade screen and short speed words are written out.
-- **Pictures with text in them.** The HOME Menu banner and software name are in
-  English, the ship customise screen's Hull, Bow, Mast and Decor labels are redrawn in
-  the game's own blocky lettering.
+### Translation
+
+- Corrected reversed instructions, wrong places, and facts and pages that were missing,
+  after comparing the script with the Japanese again, with LLM help.
+- Named the prize in prize messages that left it out, and added plurals to requests for
+  several of the same item.
+- Checked the naval battle shouts and the main cast's lines against the Japanese one by
+  one, and restored lines that had been softened, reversed or written out of character.
+- Gave twelve recruitable monsters the same verbal tic in ordinary dialogue that they
+  have in battle.
+- Matched place signs and area title cards to the names in the text, and changed Dr. Cid
+  to Ducktor Cid everywhere.
+- Translated the HOME Menu banner and software name, and replaced leftover Japanese
+  punctuation.
+
+### Text display and menus
+
+- Fixed dialogue, notices, shop lists, reward and pop-up messages, map name tags, goal
+  lines and rank names that split in the middle of a word or ran out of sight. Changed
+  lines are measured against their boxes with long names included, though I haven't seen
+  every one on screen.
+- Fixed lines that were cleared from the screen before you could read them.
+- Restored the missing Z on the name entry keyboard, which now opens on the English
+  letters.
+- Replaced clipped menu words, such as "Stor" on the trade screen and the short speed
+  words.
+- Redrew the ship customize screen's Hull, Bow, Mast and Decor labels in the game's own
+  blocky lettering.
+
+### Startup
+
+- Removed the SD card check RC1 makes before every file the game opens. On my original
+  3DS, an unreleased build of fix-up 16 that still had it took 1 minute 50 seconds to
+  start. The finished patch starts quickly, but I didn't time it, and I haven't timed
+  RC1. The SD update for cartridges still has the check, so it probably starts slowly.
+- Moved patch code that Luma could overwrite if another mod left a `romfs` folder for this
+  game. That would probably crash the game at startup, though I've only seen it in a
+  simulation.
 
 ## Version history
 
-- **Fix-up 16:** faster start on a real 3DS, another full pass over the script and the
-  battle shouts, map tags, pop-ups, goal lines and plurals fixed, and place signs
-  matched to the text. It includes everything in fix-up 15, which was never released:
-  the `romfs` folder crash fix and the treasure password prize names. The game's code
-  changed. To use it, patch a clean copy of the game again.
-- **Fix-up 14:** the ship customise screen's Hull, Bow, Mast and Decor labels redrawn by hand
+- **Fix-up 16:** removed the SD card check before every file (see [Startup](#startup)).
+  Another full pass over the script and the battle shouts. Fixed map tags, pop-ups, goal
+  lines and plurals, and matched place signs to the text. Includes everything in fix-up
+  15, which was never released: the code move for the `romfs` folder and the treasure
+  password prize names. The game's code changed. To use it, patch a clean copy of the
+  Japanese game again.
+- **Fix-up 14:** the ship customize screen's Hull, Bow, Mast and Decor labels redrawn by hand
   in the game's own blocky lettering.
 - **Fix-up 13:** lines, notices and reward messages that could split a word when a long name
   fills in now break between words.
 - **Fix-up 12:** five problems rjl77 found on a 3DS: split words in the naval tutorial, reward
-  messages, long names in the shop and customise lists, and long rank names cut off in the
+  messages, long names in the shop and customize lists, and long rank names cut off in the
   rank-up message. The game's code changed.
 - **Fix-up 11:** lines with your name in them break right after the name, typos and grammar
   slips are fixed, and crude wording is toned down.
@@ -57,7 +68,7 @@ Japanese game file.
   re-uploaded patch also accepts cartridge dumps; to patch a cartridge dump with a copy
   downloaded before 27 September 2026, download it again.
 - **Fix-up 9:** long item and monster names no longer run past their text box, and
-  item, place and character names are capitalised to match the game's own spelling.
+  item, place and character names are capitalized to match the game's own spelling.
 - **Fix-up 8:** twelve of the recruitable monsters gained their own speech quirk in
   ordinary dialogue, matching the one they already had in naval-battle shouts.
 - **Fix-up 7:** the main cast's lines were checked against the Japanese to restore
@@ -69,7 +80,7 @@ Japanese game file.
   for facts and for message formatting and page breaks.
 - **Fix-up 4:** restored a naval warning line that an earlier fix-up had accidentally
   cut short, and corrected misspelled words across the dialogue, menus and shouts.
-- **Fix-up 3:** centred area names in their plate on the map screen, and fixed rank
+- **Fix-up 3:** centered area names in their plate on the map screen, and fixed rank
   names on the player card that were being cut off.
 - **Fix-up 2:** the name keyboard opens on the English letter page, three lines that
   paused mid-sentence now pause at the end of a sentence instead, and the two
@@ -80,23 +91,19 @@ Japanese game file.
   leftover Japanese punctuation, a clipped speaker name, and a few other small text
   issues.
 
-## Known problems
+## <a name="known-problems"></a>Known issues
 
-- The title screen still says v1.0 RC1. This is a fix-up layered on Team Rocket
-  Slime's release, not a new version of it, so their version number stays.
-- Nobody fluent in Japanese has checked the fix-up's rewordings by hand. They were
-  compared with the Japanese script using AI tools, so if a line reads wrong, tell me.
-- Most of the game hasn't been checked on screen. A player on Reddit finished it on a
-  real console with an earlier version and saw two issues, but I don't have the details.
-  Nobody has reported a full run on fix-up 16 yet. The most detailed report is rjl77's,
-  into the second island and part of a naval battle with fix-up 10. Many menus, the customise screen,
-  the player card, the maps and a naval battle have since been opened on an emulator
-  with a test-only patch. [TESTING.md](TESTING.md) is the full account of what has and
-  hasn't been checked.
-- If you play from a cartridge using the SD update method instead of patching a
-  `.cci`, the HOME Menu banner stays Japanese, since the banner lives in a part of the
-  game the SD card can't change. It will probably also start slowly (not measured), and
-  it hasn't been run on a console.
+- The title screen still says v1.0 RC1. This is an update to Team Rocket Slime's release,
+  so their version number stays.
+- Some lines may still be wrong. The rewordings were compared with the Japanese script
+  using AI tools, and nobody fluent in Japanese has checked them.
+- Most of the game hasn't been checked on screen, and nobody has reported a full run on
+  fix-up 16 yet. A player on Reddit finished the game on a console with an earlier
+  version and saw two issues, but I don't have the details. [TESTING.md](TESTING.md) has
+  the full record.
+- With the SD update for cartridges, the HOME Menu banner stays Japanese, since the
+  banner lives in a part of the game the SD card can't change. This method will probably
+  also start slowly (not measured), and it hasn't been run on a console.
 
 ## Files
 
@@ -113,7 +120,7 @@ Japanese game file.
 
 ## Credits
 
-Translation and the RC1 patch: Team Rocket Slime. Fix-up: Akoi89. Thanks to oho for
+Translation and the RC1 patch: Team Rocket Slime. Update: Akoi89. Thanks to oho for
 the first report from real hardware, and for confirming the patch builds cleanly on
 Fedora. Thanks to rjl77 for sticking with the cartridge route through four rounds of
 checks until it worked, for the first cartridge dump played on a console, and for the

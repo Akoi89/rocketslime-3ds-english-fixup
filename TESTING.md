@@ -1,7 +1,7 @@
 # Testing
 
-What has and hasn't been checked for fix-up 16. The translation is Team Rocket
-Slime's own work; this project only patches things that were broken in it.
+What has and hasn't been checked for fix-up 16, the unofficial update to Team Rocket
+Slime's RC1 translation.
 
 ## On a real 3DS
 
@@ -10,8 +10,8 @@ plays fine. It was a short run, not a playthrough. An earlier build of fix-up 16
 started with an empty `romfs` folder for this game on the card.
 
 The slow start was found the same way. An earlier fix-up 16 test build that still
-looked on the SD card before each file took 1 minute 50 to start. The same build
-without that started fast (I didn't time it). RC1 and the older fix-ups do the same
+looked on the SD card before each file took 1 minute 50 seconds to start. The same
+build without the lookup started fast (I didn't time it). RC1 and the older fix-ups do the same
 lookup, but I didn't time those.
 
 The `romfs` folder crash in fix-up 14 and earlier has only been seen in a simulation.
@@ -31,7 +31,7 @@ Earlier console reports, all on fix-up 10:
   button misbehaves the same way on the unpatched game.
 
 rjl77 later reported five text problems from fix-up 10 (two naval tutorial lines, two
-reward messages, long names in the shop and customise lists, and a cut rank name). All
+reward messages, long names in the shop and customize lists, and a cut rank name). All
 five were fixed in fix-up 12.
 
 ## On the Azahar emulator
@@ -41,7 +41,7 @@ no SD lookups for the patch's files.
 
 On fix-up 16 builds leading up to it, a test-only code patch (never in the release)
 was used to open screens directly. That covered the maps, the world map, a naval
-battle, the customise screen, the player card and rank list, treasure and results,
+battle, the customize screen, the player card and rank list, treasure and results,
 present ribbon, deck, crew, shipyard, ship upgrade, parts shop, trade, goal page, item
 info, request details, wireless, StreetPass, Internet, load file and name entry.
 Several were fixed because of what showed there. Some screens were opened with empty
@@ -57,10 +57,11 @@ Every changed line was measured against the box it appears in, with the longest 
 the game can put in it. The rank-up message and several of the goal lines haven't been
 seen on screen.
 
-## What is unknown
+## <a name="what-is-unknown"></a>Not tested
 
 A player on Reddit finished the game on a real console with an earlier version and saw
 two issues. I don't know which version it was or what the issues were. Nobody has
-reported a full run on fix-up 16, and I haven't seen most of the game in normal play. No fluent Japanese reader has gone back over
-the rewordings by hand. If you get further than what's above, a report in the issues
-tab is the only way this list gets shorter.
+reported a full run on fix-up 16, and I haven't seen most of the game in normal play.
+No fluent Japanese reader has checked the rewordings. If you get further than what's
+above, please post it in
+[the playtesting thread](https://github.com/Akoi89/rocketslime-3ds-english-fixup/issues/1).
